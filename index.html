@@ -318,7 +318,10 @@ async function loadFromSheet() {
   try {
     const data = await jsonp({ action: 'getAll' });
     if (data.error) throw new Error(data.error);
-    entries = data.entries || [];
+    const fetched = data.entries || [];
+    if (fetched.length > 0) {
+      entries = fetched; // only replace if sheet actually returned data
+    }
     setSyncBadge('ok', '✓ Synced');
     updateBalance(); renderList();
   } catch(e) {
